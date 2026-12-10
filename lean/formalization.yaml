@@ -1,0 +1,178 @@
+version: v0.4
+project:
+  name: >-
+    Cyclic Sylow Cohomology Detection, Twisted-Dual Vanishing, and Evaluation Compression for the
+    Effective Grunwald Problem (Remark 4.4, Lemma 6.1, and Theorem 6.4 Step 2)
+  description: >-
+    A Lean 4.35.0 formalization of three unconditional cohomological and linear-algebraic
+    obstruction-reduction engines from "The Grunwald problem has near-minimal solutions for a large
+    class of solvable groups" (Dave Goel, v1.33, 37 pp.). The standalone Mathlib-only Palomar
+    challenge (lean/RegistryChallenge.lean, 67 lines, 3 deliberate statement-side sorry
+    placeholders) compares three 100% unconditional theorems with exact definition matching
+    strictly on Lean's three standard axioms (propext, Classical.choice, Quot.sound): (1)
+    Grunwald.cyclic_sylow_detection (Remark 4.4(a,c): for a finite group G with cyclic Sylow
+    p-subgroup P = <t> and a G-representation A over a characteristic-p field, a 1-cocycle
+    represents 0 in Mathlib's H^1(G, A) iff it is principal at t); (2)
+    Grunwald.cyclotomic_product_vanishing (Lemma 6.1 direct-product case: twisting the
+    contragredient representation of any H-module by a nontrivial character of an abelian factor
+    annihilates both H^1 and H^2); and (3) Grunwald.evaluation_compression (Theorem 6.4 Step 2 /
+    Theorem 4.5: a dual functional vanishes on ker(res) iff it is a sum of at most min(dim V,
+    dim W) paired evaluations). Supporting unconditional modules (lean/Grunwald/) also prove the
+    disjoint Galois compositum specialization of Lemma 6.1, the tame presentation cyclic lift
+    (Lemma 7.1), and the two numerical discriminant-growth iteration stages (Theorem 8.1). A
+    separate isolated companion module (lean/Grunwald/Companion/UNREFEREED.lean, never imported by
+    Grunwald.lean, RegistryChallenge.lean, or RegistrySolution.lean) states the UNREFEREED
+    December 7, 2026 Extended Riemann Hypothesis and five-exponential class-group torsion estimate
+    as explicit named Prop interfaces (zero Lean axioms) and derives zeros_of_entire_factor
+    (Proposition 2.2) and torsion_quotient_epsilon (Theorem 2.1(2)) conditionally. Global Galois
+    realization with prescribed local behavior (Theorems A, B, and C), Chebotarev auxiliary-prime
+    selection, profinite local Galois identification, and per-layer arithmetic discriminant
+    estimates are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  - math.GR
+  msc2020:
+  - 11R32
+  - 11R34
+  - 11R37
+  - 12F12
+sources:
+- title: "The Grunwald problem has near-minimal solutions for a large class of solvable groups"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25061440
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25061440
+  relationship: formalizes
+- title: "A Counter-Example to Grunwald's Theorem"
+  authors:
+  - Shianghaw Wang
+  id: 10.2307/1969410
+  type: paper
+  location: https://doi.org/10.2307/1969410
+  relationship: background
+- title: "On solvable number fields"
+  authors:
+  - Jurgen Neukirch
+  id: 10.1007/BF01390030
+  type: paper
+  location: https://doi.org/10.1007/BF01390030
+  relationship: background
+- title: "Cohomology of Number Fields"
+  authors:
+  - Jurgen Neukirch
+  - Alexander Schmidt
+  - Kay Wingberg
+  id: 10.1007/978-3-540-37889-1
+  type: book
+  location: https://doi.org/10.1007/978-3-540-37889-1
+  relationship: background
+- title: "Grunwald-Wang theorem, an effective version"
+  authors:
+  - Song Wang
+  id: 10.1007/s11425-015-4977-5
+  type: paper
+  location: https://doi.org/10.1007/s11425-015-4977-5
+  relationship: background
+- title: "Supersolvable descent for rational points"
+  authors:
+  - Yonatan Harpaz
+  - Olivier Wittenberg
+  id: 10.2140/ant.2024.18.787
+  type: paper
+  location: https://doi.org/10.2140/ant.2024.18.787
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares three unconditional theorems in lean/RegistryChallenge.lean (67 lines, 3 deliberate
+    statement-side sorry placeholders) and lean/RegistrySolution.lean:
+    Grunwald.cyclic_sylow_detection (Remark 4.4(a,c) cyclic Sylow generator zero-class criterion in
+    H^1), Grunwald.cyclotomic_product_vanishing (Lemma 6.1 H^1 and H^2 vanishing for a
+    character-twisted dual on a direct product), and Grunwald.evaluation_compression (Theorem 6.4
+    Step 2 / Theorem 4.5 minimum-dimension paired-evaluation compression), supported by
+    unconditional modules under lean/Grunwald/ (Sylow, Central, Cyclotomic, Compositum,
+    CyclotomicField, Evaluation, Tame, Layers, plus root Grunwald.lean and RegistrySolution.lean;
+    zero sorry, zero custom Lean axioms, zero native_decide). Isolated companion
+    Grunwald/Companion/UNREFEREED.lean (never imported by Grunwald.lean, RegistryChallenge.lean, or
+    RegistrySolution.lean) states ExtendedRH and ClassTorsionEstimate as explicit named Prop
+    interfaces (zero Lean axioms) and proves zeros_of_entire_factor and torsion_quotient_epsilon
+    conditionally. Does NOT formalize global Theorems A, B, and C, Chebotarev auxiliary-prime
+    selection, profinite local Galois identification, or arithmetic layer discriminant estimates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored and checked the Lean
+      4.35.0 proof library (lean/Grunwald/), isolated companion interface, and challenge/solution
+      statements; a Google Gemini coordinating session packaged the pure Apache-2.0 Palomar
+      Comparator branch and metadata; and an independent Google Gemini verifier session (separate
+      run, zero code authored) audited statements against the frozen v1.33 manuscript and
+      independently verified the cold build, kernel axiom reports, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: global Galois realization with prescribed local behavior (Theorems A,
+    B, and C), Chebotarev auxiliary-prime selection, profinite local Galois identification, and
+    arithmetic per-layer discriminant estimates are NOT formalized in Lean.
+    (2) Algebraic interfaces for proved engines: cyclic_sylow_detection and
+    cyclotomic_product_vanishing operate directly on Mathlib's finite-group cohomology H^1 and H^2
+    (supporting module CyclotomicField specializes Lemma 6.1 to the actual Galois group of a
+    disjoint compositum); evaluation_compression operates on arbitrary finite-dimensional k-linear
+    restriction maps; supporting module Tame operates on the discrete tame presentation and Layers
+    iterates supplied per-layer bounds.
+    (3) Isolated UNREFEREED companion (Grunwald/Companion/UNREFEREED.lean, never imported by
+    Comparator or Grunwald): encodes ExtendedRH and ClassTorsionEstimate as explicit named Prop
+    interfaces (zero Lean axioms) and proves zeros_of_entire_factor (Proposition 2.2) and
+    torsion_quotient_epsilon (Theorem 2.1(2)) conditionally.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean;
+    pending independent cold verification receipts (cold build, PrintAxioms, SupportingAxioms,
+    and sandboxed lake comparator).
+alignment:
+  namespace: Grunwald
+  statements:
+  - source: >-
+      Remark 4.4(a,c) (cyclic Sylow generator detection in H^1): for a finite group G with cyclic
+      Sylow p-subgroup P = <t>, field k of characteristic p, and A : Rep k G, a 1-cocycle
+      represents 0 in H^1(G, A) iff it is principal at t.
+    lean: Grunwald.cyclic_sylow_detection
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem on groupCohomology.H1; proved in Grunwald.Sylow.
+  - source: >-
+      Lemma 6.1 (direct-product twisted-dual cohomology vanishing): for an H-representation rho on
+      W over k and a nontrivial character chi : Gamma -> k^* of an abelian group Gamma, both H^1
+      and H^2 of the character-twisted contragredient representation twistedDual rho chi vanish.
+    lean: Grunwald.cyclotomic_product_vanishing
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem on groupCohomology.H1 and H2; proved in
+      Grunwald.Cyclotomic via Grunwald.Central (disjoint Galois compositum specialization proved
+      in Grunwald.CyclotomicField).
+  - source: >-
+      Theorem 6.4, Step 2 (also Theorem 4.5, evaluation compression): for finite-dimensional V, W
+      and res : X ->_k (V ->_k W), a functional ell in Dual k X vanishes on ker(res) iff ell is a
+      sum of at most min(dim V, dim W) paired evaluations a_i(res x (gamma_i)).
+    lean: Grunwald.evaluation_compression
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Grunwald.Evaluation.

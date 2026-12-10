@@ -1,0 +1,11 @@
+Paper scope	Lean declaration	Coverage
+Remark 4.4(a,c)	Grunwald.cyclic_sylow_detection	Compared. Zero-class detection by evaluation at a generator of a cyclic Sylow subgroup.
+Lemma 6.1, direct-product representation	Grunwald.cyclotomic_product_vanishing	Compared. Character-twisted contragredient has vanishing actual H¹ and H².
+Theorem 6.4, Step 2 (also Theorem 4.5)	Grunwald.evaluation_compression	Compared. A linear functional is represented by at most min(dim V,dim W) paired evaluations precisely when it annihilates ker(res).
+Lemma 6.1, central action and disjoint compositum	Grunwald.central_scalar_vanishing, Grunwald.compositum_restriction_bijective, Grunwald.compositum_twisted_vanishing	Supporting. Cohomological scalar argument and bijective joint restriction for finite Galois fields with trivial intersection.
+Lemma 6.1, cyclotomic specialization	Grunwald.cyclotomic_compositum_vanishing	Supporting. Actual cyclotomic Galois action on a primitive p-th root outside the base field yields H¹ and H² vanishing for the twisted dual on the compositum.
+Lemma 7.1, finite-image lifting argument	Grunwald.lift_tame_cyclic	Supporting. A homomorphism from the tame presentation with cyclic image lifts into a cyclic subgroup. Local profinite identification is external to the statement.
+Theorem 8.1, iteration	Grunwald.layer_recurrence, Grunwald.quasipolynomial_multiplier	Supporting. Both numerical stages after the arithmetic layer estimates, with an explicit exponent constant.
+Theorem 2.1(1), Proposition 2.2	Grunwald.Companion.ExtendedRH, Grunwald.Companion.zeros_of_entire_factor	UNREFEREED explicit ERH hypothesis. A supplied entire factorization on the convergence region suffices to transfer the zero bound.
+Theorem 2.1(2), fixed-group estimate	Grunwald.Companion.ClassTorsionEstimate, Grunwald.Companion.torsion_quotient_epsilon	UNREFEREED explicit five-exponential bound on actual class-group torsion. Quotients inherit the uniform discriminant-to-epsilon estimate.
+Theorems A, B and C		Global realization with prescribed local behavior, number and size of auxiliary primes and arithmetic discriminant estimates require further formalization.
