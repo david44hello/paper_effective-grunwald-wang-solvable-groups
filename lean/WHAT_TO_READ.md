@@ -50,5 +50,21 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`):
 ## 4. Verification
 
 See `scripts/check.sh`, `PrintAxioms.lean`, `SupportingAxioms.lean`, `CLAIM_MAP.tsv`, and
-`AUDIT_NOTES.md`. Pending independent cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `SupportingAxioms.lean`, and sandboxed `bwrap` `lake comparator --paranoid`).
+`AUDIT_NOTES.md`. Independently verified from a clean cold checkout on Lean `4.35.0` / Mathlib
+`v4.35.0` with zero code defects, zero errors, and zero warnings:
+
+- **Cold `bash scripts/check.sh`:** `Build completed successfully (4055 jobs)`, `0` errors and `0`
+  warnings across all `11` zero-sorry proof modules (`RegistryChallenge` `3377` jobs with the exact
+  `3` deliberate statement-side `sorry` placeholders).
+- **Kernel axiom audits:** `PrintAxioms.lean` (`3/3` Comparator targets), `SupportingAxioms.lean`
+  (`9/9` supporting declarations), and an independent all-declarations axiom probe (`12/12` public
+  theorems) all report strictly standard axioms (zero unpermitted axioms).
+- **Independent `leanchecker` `.olean` replay:** `9/9` leaf modules accepted.
+- **Sandboxed `bwrap` `lake comparator` suite (`4/4` PASS, `7/7` kernels, all `3` targets):**
+  - Standard (`3,381` jobs): `Your solution is okay!` (Lean default kernel).
+  - External standalone `nanoda 0.4.32`: `Your solution is okay!`.
+  - Paranoid (`--paranoid`): `Your solution is okay!` across all `6/6` bundled kernels (`Lean
+    paranoid`, `lean4lean` `24,045` declarations, `nanoda`, `con-leche --verified` `24,048`
+    declarations, `con-ron --verified` `24,048` declarations, and `Lean default`).
+  - Negative control (mutating `A.ρ (t : G) a - a` to `a` in `Grunwald.cyclic_sylow_detection`
+    inside `RegistryChallenge.lean`): rejected cleanly (`exit 1`, statement mismatch).

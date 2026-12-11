@@ -141,9 +141,16 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean;
-    pending independent cold verification receipts (cold build, PrintAxioms, SupportingAxioms,
-    and sandboxed lake comparator).
+    Independent statement audit against frozen v1.33 manuscript and independent cold verification
+    on Lean 4.35.0 / Mathlib v4.35.0 passed with zero defects, zero errors, and zero warnings:
+    cold scripts/check.sh (4055 jobs, 11 zero-sorry proof modules; RegistryChallenge 3377 jobs
+    with 3 deliberate statement-side sorrys), PrintAxioms.lean (3/3) + SupportingAxioms.lean (9/9)
+    + full public-declaration axiom probe (12/12) strictly standard-only, leanchecker .olean
+    replay (9/9 leaf modules accepted), and sandboxed bwrap lake comparator (4/4 PASS across 7/7
+    kernels: standard 3381 jobs, external standalone nanoda 0.4.32, --paranoid with Lean paranoid
+    + lean4lean 24045 decls + nanoda + con-leche --verified 24048 decls + con-ron --verified
+    24048 decls + Lean default, and negative-control rejection exit 1 on mutated
+    Grunwald.cyclic_sylow_detection).
 alignment:
   namespace: Grunwald
   statements:
